@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>LOOSE ENDS</title>
+
+    <!-- PWA / iOS home-screen -->
+    <meta name="theme-color" content="#0a1211" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Loose Ends" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+
+    <style>
+      @font-face { font-family: 'Special Elite'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/special_elite.woff2') format('woff2'); }
+      @font-face { font-family: 'Lora'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/lora_400.woff2') format('woff2'); }
+      @font-face { font-family: 'Lora'; font-style: normal; font-weight: 600; font-display: swap; src: url('assets/fonts/lora_600.woff2') format('woff2'); }
+      @font-face { font-family: 'Lora'; font-style: italic; font-weight: 400; font-display: swap; src: url('assets/fonts/lora_italic.woff2') format('woff2'); }
+      @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/inter_400.woff2') format('woff2'); }
+      @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('assets/fonts/inter_600.woff2') format('woff2'); }
+      @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/inter_700.woff2') format('woff2'); }
+
+      html, body {
+        margin: 0; padding: 0; height: 100%; overflow: hidden;
+        background-color: #0a1211;
+        background-image:
+          radial-gradient(120% 130% at 50% 42%, rgba(30,58,58,0.22) 0%, rgba(10,18,17,0.0) 45%, rgba(4,8,8,0.55) 100%);
+      }
+      #app {
+        width: 100%; height: 100%;
+        display: flex; align-items: center; justify-content: center;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        box-sizing: border-box;
+      }
+      canvas { touch-action: none; display: block; }
+      #fontprime { position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none; }
+      #fontprime span { font-size: 8px; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-B2zg3TfD.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="fontprime" aria-hidden="true">
+      <span style="font-family:'Special Elite'">.</span>
+      <span style="font-family:'Lora';font-weight:400">.</span>
+      <span style="font-family:'Lora';font-weight:600">.</span>
+      <span style="font-family:'Lora';font-style:italic">.</span>
+      <span style="font-family:'Inter';font-weight:400">.</span>
+      <span style="font-family:'Inter';font-weight:600">.</span>
+      <span style="font-family:'Inter';font-weight:700">.</span>
+    </div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
